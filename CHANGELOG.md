@@ -1,3 +1,18 @@
+[Compare changes](https://github.com/stacksjs/ts-auth/compare/v0.4.7...v0.4.8)
+
+## 🐛 Bug Fixes
+
+- make contributor Git hooks opt-in ([261dd21](https://github.com/stacksjs/ts-auth/commit/261dd21)) _(by Chris)_
+
+## 💚 Continuous Integration
+
+- name the Pantry publish token PANTRY_TOKEN ([a9a435e](https://github.com/stacksjs/ts-auth/commit/a9a435e)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+- _Chris Breuer_
+
 [Compare changes](https://github.com/stacksjs/ts-auth/compare/v0.4.6...v0.4.7)
 
 ## 🐛 Bug Fixes
