@@ -14,6 +14,8 @@ import type {
   PublicKeyCredentialCreationOptions,
   PublicKeyCredentialRequestOptions,
   RegistrationCredential,
+  VerifiedAuthenticationResponse,
+  VerifiedRegistrationResponse,
 } from './types'
 
 export interface RegistrationOptions {
@@ -119,19 +121,7 @@ export async function verifyRegistrationResponse(
   expectedOrigin: string,
   expectedRPID: string,
   options: { requireUserVerification?: boolean } = {},
-): Promise<{
-  verified: boolean
-  registrationInfo?: {
-    credential: {
-      id: string
-      publicKey: ArrayBuffer
-      counter: number
-    }
-    credentialType: string
-    credentialDeviceType: string
-    credentialBackedUp: boolean
-  }
-}> {
+): Promise<VerifiedRegistrationResponse> {
   try {
     const response = credential.response as AuthenticatorAttestationResponse
 
@@ -201,12 +191,7 @@ export async function verifyAuthenticationResponse(
   credentialPublicKey: ArrayBuffer,
   currentCounter: number,
   options: { requireUserVerification?: boolean } = {},
-): Promise<{
-  verified: boolean
-  authenticationInfo?: {
-    newCounter: number
-  }
-}> {
+): Promise<VerifiedAuthenticationResponse> {
   try {
     const response = credential.response as AuthenticatorAssertionResponse
 
