@@ -281,10 +281,13 @@ function parseAttestationObject(attestationObject: ArrayBuffer) {
   const decoded = decodeCBOR(bytes)
   const object = decoded.value
   // This RP requests attestation:none. Never silently accept unverified attestation.
-  if (decoded.end !== bytes.length || !(object instanceof Map) || object.get('fmt') !== 'none'
-    || !(object.get('attStmt') instanceof Map) || object.get('attStmt').size !== 0
-    || !(object.get('authData') instanceof Uint8Array)) throw new Error('Invalid attestation')
-  const authData = parseAuthenticatorData(object.get('authData').buffer)
+  if (decoded.end !== bytes.length || !(object instanceof Map) || object.get('fmt') !== 'none')
+    throw new Error('Invalid attestation')
+  const attStmt = object.get('attStmt')
+  const rawAuthData = object.get('authData')
+  if (!(attStmt instanceof Map) || attStmt.size !== 0 || !(rawAuthData instanceof Uint8Array))
+    throw new Error('Invalid attestation')
+  const authData = parseAuthenticatorData(rawAuthData.slice().buffer)
   if (!authData.flags.attestedCredentialData) throw new Error('Missing credential data')
   return { authData }
 }
@@ -397,8 +400,9 @@ function importCredentialKey(publicKey: ArrayBuffer): ReturnType<typeof createPu
   const decoded = decodeCBOR(bytes)
   const key = decoded.value
   if (!(key instanceof Map) || decoded.end !== bytes.length) throw new Error('Invalid COSE key')
+  const coseKey = key
   function part(label: number, length?: number): string {
-    const value = key.get(label)
+    const value = coseKey.get(label)
     if (!(value instanceof Uint8Array) || !value.length || (length && value.length !== length)) throw new Error('Invalid key component')
     return Buffer.from(value).toString('base64url')
   }

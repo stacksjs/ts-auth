@@ -1,7 +1,9 @@
+export type CBORValue = number | string | Uint8Array | boolean | null | CBORValue[] | Map<CBORValue, CBORValue>
+
 /** Bounded CBOR decoder for WebAuthn's definite-length attestation and COSE maps. */
-export function decodeCBOR(bytes: Uint8Array, start = 0): { value: any, end: number } {
+export function decodeCBOR(bytes: Uint8Array, start = 0): { value: CBORValue, end: number } {
   let offset = start
-  function read(depth: number): any {
+  function read(depth: number): CBORValue {
     if (depth > 16 || offset >= bytes.length) throw new Error('Invalid CBOR')
     const head = bytes[offset++]!
     const major = head >> 5

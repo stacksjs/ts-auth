@@ -156,10 +156,13 @@ async function verifySignature(
   return crypto.subtle.verify(algorithm, key, signature as BufferSource, data as BufferSource)
 }
 
+// eslint-disable-next-line ts/no-empty-object-type
+export type DurationString = `${number}${'s' | 'm' | 'h' | 'd' | 'w'}` | (string & {})
+
 /**
  * Parse duration string to seconds
  */
-export function parseDuration(duration: string): number {
+export function parseDuration(duration: DurationString): number {
   const match = duration.match(/^(\d+)([smhdw])$/)
   if (!match) {
     throw new Error(`Invalid duration format: ${duration}`)
@@ -192,7 +195,7 @@ export async function sign(
   secret: string | CryptoKey,
   options: {
     algorithm?: JWTAlgorithm
-    expiresIn?: string | number
+    expiresIn?: DurationString | number
     issuer?: string
     audience?: string
     jwtId?: string
@@ -244,7 +247,7 @@ export async function sign(
 /**
  * Verify and decode a JWT token
  */
-export async function verify<T extends JWTPayload = JWTPayload>(
+export async function verify<T extends object = JWTPayload>(
   token: string,
   secret: string | CryptoKey,
   options: {
@@ -253,7 +256,7 @@ export async function verify<T extends JWTPayload = JWTPayload>(
     audience?: string
     clockTolerance?: number
   } = {},
-): Promise<T> {
+): Promise<JWTPayload & T> {
   const parts = token.split('.')
   if (parts.length !== 3) {
     throw new Error('Invalid token format')
@@ -293,7 +296,7 @@ export async function verify<T extends JWTPayload = JWTPayload>(
   }
 
   // Decode payload
-  let payload: T
+  let payload: JWTPayload & T
   try {
     payload = JSON.parse(textDecoder.decode(base64UrlDecode(encodedPayload)))
   }

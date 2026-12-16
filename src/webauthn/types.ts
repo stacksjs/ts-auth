@@ -75,7 +75,7 @@ export interface AuthenticatorAssertionResponse {
 
 export interface AttestationObject {
   fmt: string
-  attStmt: Record<string, any>
+  attStmt: Record<string, unknown>
   authData: {
     rpIdHash: Uint8Array
     flags: {
@@ -91,23 +91,33 @@ export interface AttestationObject {
   }
 }
 
-export interface VerifiedRegistrationResponse {
-  verified: boolean
-  registrationInfo?: {
-    credential: {
-      id: string
-      publicKey: ArrayBuffer
-      counter: number
+export type VerifiedRegistrationResponse =
+  | {
+    verified: true
+    registrationInfo: {
+      credential: {
+        id: string
+        publicKey: ArrayBuffer
+        counter: number
+      }
+      credentialType: string
+      credentialDeviceType: string
+      credentialBackedUp: boolean
     }
-    credentialType: string
-    credentialDeviceType: string
-    credentialBackedUp: boolean
   }
-}
+  | {
+    verified: false
+    registrationInfo?: undefined
+  }
 
-export interface VerifiedAuthenticationResponse {
-  verified: boolean
-  authenticationInfo?: {
-    newCounter: number
+export type VerifiedAuthenticationResponse =
+  | {
+    verified: true
+    authenticationInfo: {
+      newCounter: number
+    }
   }
-}
+  | {
+    verified: false
+    authenticationInfo?: undefined
+  }

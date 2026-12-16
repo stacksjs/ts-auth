@@ -106,6 +106,8 @@ export class SessionManager implements Session {
     return key in this.data || key in this.flashData
   }
 
+  get<T = unknown>(key: string): T | null
+  get<T>(key: string, defaultValue: T): T
   get<T = unknown>(key: string, defaultValue?: T): T | null {
     if (key in this.flashData) {
       return this.flashData[key] as T
@@ -120,8 +122,10 @@ export class SessionManager implements Session {
     this.data[key] = value
   }
 
+  pull<T = unknown>(key: string): T | null
+  pull<T>(key: string, defaultValue: T): T
   pull<T = unknown>(key: string, defaultValue?: T): T | null {
-    const value = this.get<T>(key, defaultValue)
+    const value = defaultValue !== undefined ? this.get<T>(key, defaultValue) : this.get<T>(key)
     this.forget(key)
     return value
   }

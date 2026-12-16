@@ -1,4 +1,4 @@
-import type { OAuthProvider, OAuthProviderConfig, OAuthTokens, OAuthUser } from '../types'
+import type { OAuthProvider, OAuthProviderConfig, OAuthProviderType, OAuthTokens, OAuthUser } from '../types'
 
 /**
  * Base OAuth Provider implementation
@@ -176,14 +176,14 @@ export class OAuthManager {
   /**
    * Register a provider
    */
-  register(name: string, provider: BaseOAuthProvider): void {
+  register(name: OAuthProviderType | (string & {}), provider: BaseOAuthProvider): void {
     this.providers.set(name, provider)
   }
 
   /**
    * Get a provider by name
    */
-  driver(name: string): BaseOAuthProvider {
+  driver(name: OAuthProviderType | (string & {})): BaseOAuthProvider {
     const provider = this.providers.get(name)
     if (!provider) {
       throw new Error(`OAuth provider '${name}' not registered`)
@@ -194,7 +194,7 @@ export class OAuthManager {
   /**
    * Check if a provider is registered
    */
-  hasProvider(name: string): boolean {
+  hasProvider(name: OAuthProviderType | (string & {})): boolean {
     return this.providers.has(name)
   }
 

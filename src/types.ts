@@ -412,6 +412,8 @@ export interface Session {
   /**
    * Get an item from the session
    */
+  get<T = unknown>(key: string): T | null
+  get<T>(key: string, defaultValue: T): T
   get<T = unknown>(key: string, defaultValue?: T): T | null
 
   /**
@@ -422,6 +424,8 @@ export interface Session {
   /**
    * Get an item and remove it from the session
    */
+  pull<T = unknown>(key: string): T | null
+  pull<T>(key: string, defaultValue: T): T
   pull<T = unknown>(key: string, defaultValue?: T): T | null
 
   /**
